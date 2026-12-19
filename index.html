@@ -219,7 +219,7 @@
     <div class="sec-h">
       <div>
         <h2>4. Расчёт собственного штата</h2>
-        <p>Отдел работает без выходных, сотрудник — 6 смен в неделю. Резерв закрывает отпуска, болезни и дни запуска.</p>
+        <p>48 ч полезной работы в день ÷ 7 ч на менеджера = 7 человек в смене. Отдел работает 7 дней в неделю, сотрудник — 6 смен; резерв закрывает отпуска, болезни и дни запуска.</p>
       </div>
     </div>
     <div class="grid calc" id="calc"></div>
@@ -373,11 +373,13 @@
   function renderCalc(){
     var needShift = Math.ceil(WORK_HOURS / CAP);                 // 7
     var base = Math.ceil(needShift * 7 / 5);                     // 10 (5/2)
+    var base6 = Math.ceil(needShift * 7 / 6);                    // 9 (6 смен)
     var reserve = Math.ceil(base * 1.2);                         // 12
     var steps = [
       {n:"ШАГ 1", t:"Потребность в смене", v:needShift, f:"48 ч ÷ 7 ч = 6,9 → 7"},
       {n:"ШАГ 2", t:"Базовый штат при 5/2", v:base, f:"7 × 7 дней ÷ 5 смен = 9,8 → 10"},
-      {n:"ШАГ 3", t:"Штат с резервом 20%", v:reserve, f:"10 × 1,2 = 12"}
+      {n:"ШАГ 3", t:"При 6 сменах в неделю", v:base6, f:"7 × 7 дней ÷ 6 смен = 8,2 → 9"},
+      {n:"ШАГ 4", t:"Штат с резервом 20%", v:reserve, f:"10 × 1,2 = 12"}
     ];
     el("calc").innerHTML = steps.map(function(s){
       return '<div class="step"><div class="n">'+s.n+'</div><div class="t">'+s.t+'</div>'+
